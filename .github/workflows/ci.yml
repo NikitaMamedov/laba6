@@ -10,37 +10,29 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
 
-    env:
-      PFX_PASSWORD: ${{ secrets.PFX_PASSWORD }}
-      PFX_FILE_BASE64: ${{ secrets.PFX_FILE_BASE64 }}
-
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
     - name: Setup Node.js
       uses: actions/setup-node@v3
       with:
-        node-version: '24'
+        node-version: '24.x'
 
     - name: Install dependencies
       run: npm install
+      working-directory: ./certs
 
-    - name: Build
-      run: npm run build || echo "No build step"
+    - name: Run tests
+      run: npm test
+      working-directory: ./certs
 
-    - name: Test
-      run: npm test || echo "No test step"
+    - name: Build project
+      run: npm run build
+      working-directory: ./certs
 
-    - name: Restore PFX
-      run: |
-        echo "$PFX_FILE_BASE64" | base64 --decode > myserver.pfx
-
-    - name: Package artifact
-      run: |
-        mkdir -p artifact
-        cp -r server.js package.json myserver.pfx artifact/
-    - uses: actions/upload-artifact@v4
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
       with:
-        name: myserver-artifact
-        path: artifact/
+        name: my-node-artifact
+        path: ./certs

@@ -1,0 +1,13 @@
+[ req ]
+default_bits       = 4096
+prompt             = no
+default_md         = sha256
+distinguished_name = req_distinguished_name
+
+[ req_distinguished_name ]
+C  = RU
+ST = Moscow
+L  = Dmitrov
+O  = Mtuci
+OU = StudentID-1БИБ23386
+CN = MyIntermediateCA
