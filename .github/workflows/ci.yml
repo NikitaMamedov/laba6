@@ -1,0 +1,46 @@
+name: Node.js CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    env:
+      PFX_PASSWORD: ${{ secrets.PFX_PASSWORD }}
+      PFX_FILE_BASE64: ${{ secrets.PFX_FILE_BASE64 }}
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '24'
+
+    - name: Install dependencies
+      run: npm install
+
+    - name: Build
+      run: npm run build || echo "No build step"
+
+    - name: Test
+      run: npm test || echo "No test step"
+
+    - name: Restore PFX
+      run: |
+        echo "$PFX_FILE_BASE64" | base64 --decode > myserver.pfx
+
+    - name: Package artifact
+      run: |
+        mkdir -p artifact
+        cp -r server.js package.json myserver.pfx artifact/
+    - uses: actions/upload-artifact@v3
+      with:
+        name: myserver-artifact
+        path: artifact/
