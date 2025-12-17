@@ -1,0 +1,11 @@
+# Node.js dependencies
+node_modules/
+
+# Приватные ключи и сертификаты
+*.key
+*.pfx
+*.srl
+
+# Логи и временные файлы
+npm-debug.log
+*.log
