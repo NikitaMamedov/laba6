@@ -40,7 +40,7 @@ jobs:
       run: |
         mkdir -p artifact
         cp -r server.js package.json myserver.pfx artifact/
-    - uses: actions/upload-artifact@v3
+    - uses: actions/upload-artifact@v4
       with:
         name: myserver-artifact
         path: artifact/
